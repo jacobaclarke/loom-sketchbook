@@ -50,6 +50,11 @@ loom_result loom_sequence_from_image(const uint8_t *image, size_t size, uint8_t 
 loom_result loom_sequence_to_image(const uint8_t *image, size_t size, const uint8_t *record, size_t length,
                                    uint8_t *out, size_t capacity, size_t *written);
 
+// A saved Sketchbook project (pattern stream + settings, as the firmware sends it)
+// described as Markdown: sounds, scenes, song, and every pattern's notes. NUL-free text.
+loom_result loom_project_describe(const uint8_t *project, size_t size, char *out, size_t capacity,
+                                  size_t *written);
+
 #define LOOM_KIT_BYTES 331
 // Format 21 sound or packed kit after the name (LOOM_KIT_BYTES).
 // One pass at 120 bpm, bounded to 256 sixteenth notes. Returns frames written.

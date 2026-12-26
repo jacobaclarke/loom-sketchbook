@@ -18,7 +18,7 @@ import SketchCore
         catch { self.error = "Couldn’t read project recordings. \(error.localizedDescription)" }
     }
 
-    // Lyrics and notes belong to the song ID, like its name and recordings.
+    // Notes belong to the song ID, like its name and recordings.
     private let noteStore = SongNotes(file: URL.applicationSupportDirectory.appending(path: "LOOM Notes/Song Notes.json"))
     @Published private(set) var songNotes = [Int: String]()
     func notes(for song: Int) -> String { songNotes[song] ?? "" }
@@ -26,7 +26,7 @@ import SketchCore
         do { songNotes = try noteStore.read() }
         catch {
             noteStore.quarantine()
-            self.error = "Couldn’t read your lyrics and notes. The damaged file was kept aside in the app’s LOOM Notes folder."
+            self.error = "Couldn’t read your song notes. The damaged file was kept aside in the app’s LOOM Notes folder."
         }
     }
     func setNotes(_ text: String, for song: Int) {
@@ -34,12 +34,19 @@ import SketchCore
         updated[song] = SongNotes.hasText(text) ? text : nil
         guard updated != songNotes else { return }
         do { try noteStore.write(updated); songNotes = updated }
-        catch { self.error = "Couldn’t save your lyrics and notes. Check iPhone storage." }
+        catch { self.error = "Couldn’t save your song notes. Check iPhone storage." }
     }
-    /// Every song with its writing and context, ready to paste or share with an AI assistant.
-    var songExportText: String {
-        SongExport.markdown(SongExport.entries(sketches: sketches, recordings: recordings, notes: songNotes,
-                                               title: songTitle))
+    /// Every song's decoded composition and notes, built when shared or copied for an AI assistant.
+    func songExportFile() -> SongExportFile {
+        let (sketches, recordings, notes) = (sketches, recordings, songNotes)
+        var titles = [Int: String]()
+        for song in Set(sketches.compactMap(\.embeddedSongID)).union(recordings.map(\.song)).union(notes.keys) {
+            titles[song] = songTitle(song)
+        }
+        return SongExportFile {
+            SongExport.markdown(SongExport.entries(sketches: sketches, recordings: recordings, notes: notes,
+                                                   title: { titles[$0] ?? String(format: "Song #%07X", $0) }))
+        }
     }
     var songExportCount: Int {
         Set(sketches.filter { $0.kind == .project }.compactMap(\.embeddedSongID))

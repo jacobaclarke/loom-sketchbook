@@ -1,4 +1,5 @@
 import Foundation
+import CLoomDSP
 import CZlib
 
 public enum SketchError: Error, LocalizedError {
@@ -45,6 +46,22 @@ struct Project {
             throw SketchError.invalid
         }
         return bpm
+    }
+
+    /// The project's sounds, scenes, song and every pattern's notes as Markdown,
+    /// decoded from the LZ streams with the firmware's own pattern model.
+    static func describe(_ data: Data) throws -> String {
+        guard lengths.contains(data.count) else { throw SketchError.invalid }
+        let capacity = 1 << 20
+        var out = [CChar](repeating: 0, count: capacity)
+        var written = 0
+        let status = data.withUnsafeBytes { raw in
+            out.withUnsafeMutableBufferPointer { buffer in
+                loom_project_describe(raw.bindMemory(to: UInt8.self).baseAddress, raw.count, buffer.baseAddress, capacity, &written)
+            }
+        }
+        guard status == LOOM_OK else { throw status == LOOM_FULL ? SketchError.full : SketchError.invalid }
+        return String(decoding: out.prefix(written).map { UInt8(bitPattern: $0) }, as: UTF8.self)
     }
 }
 

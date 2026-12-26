@@ -36,17 +36,17 @@ final class SongExportTests: XCTestCase {
             SongExport.Entry(song: 7, title: "Sketch\nTwo")
         ]
         let text = SongExport.markdown(entries, exported: date(3), timeZone: utc)
-        XCTAssertTrue(text.contains("Exported 2027-01-18 · 2 songs · 1 with lyrics or notes"), text)
+        XCTAssertTrue(text.contains("Exported 2027-01-18 · 2 songs · 0 with decoded composition"), text)
         XCTAssertTrue(text.contains("## Instructions for the AI"))
         XCTAssertTrue(text.contains("## Harbor Lights"))
         XCTAssertTrue(text.contains("- Song ID: 0000412"))
         XCTAssertTrue(text.contains("- Tempo: 130.8 BPM (newest copy)"))
         XCTAssertTrue(text.contains("- LOOM slots: 1, 3"))
         XCTAssertTrue(text.contains("- Copies on the iPhone: 3 (2027-01-15 to 2027-01-17)"))
-        XCTAssertTrue(text.contains("- Recordings: 3:12 on 2027-01-16"))
+        XCTAssertTrue(text.contains("- Recordings (audio not included): 3:12 on 2027-01-16"))
         XCTAssertTrue(text.contains("```text\n# Verse\nWe drift past the pier\n\nChorus: light, light\n```"), text)
         XCTAssertTrue(text.contains("## Sketch Two\n"), "A title can't break the heading")
-        XCTAssertTrue(text.contains("No lyrics or notes yet."))
+        XCTAssertTrue(text.contains("### Songwriter's notes\n\nNone."))
         XCTAssertTrue(text.hasSuffix("\n") && !text.hasSuffix("\n\n"))
     }
 

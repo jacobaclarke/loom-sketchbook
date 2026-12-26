@@ -4,19 +4,21 @@ import UniformTypeIdentifiers
 import SketchCore
 
 /// The export as a Markdown file for the share sheet, or plain text for Copy.
-struct SongExportFile: Transferable {
-    let text: String
+/// Decoding every project takes a moment, so the text is built only when the user shares it.
+struct SongExportFile: Transferable, @unchecked Sendable {
+    let make: @Sendable () -> String
+    var text: String { make() }
     static var transferRepresentation: some TransferRepresentation {
         FileRepresentation(exportedContentType: .plainText) { item in
             let url = FileManager.default.temporaryDirectory.appending(path: "LOOM songs for AI feedback.md")
-            try Data(item.text.utf8).write(to: url, options: .atomic)
+            try Data(item.make().utf8).write(to: url, options: .atomic)
             return SentTransferredFile(url)
         }
         ProxyRepresentation(exporting: \.text)
     }
 }
 
-/// Lyrics and notes for one song. Saved as you type, so leaving never loses words.
+/// Notes for one song: intent, influences, questions for the AI. Saved as you type.
 struct SongNotesView: View {
     @ObservedObject var book: Book
     let song: Int
@@ -34,7 +36,7 @@ struct SongNotesView: View {
             .background(Color.black)
             .overlay(alignment: .topLeading) {
                 if text.isEmpty {
-                    Text("Lyrics, verses, ideas, what the song is about…")
+                    Text("What you were going for, influences, what feels off…")
                         .foregroundStyle(.secondary).padding(.horizontal, 19).padding(.top, 8).allowsHitTesting(false)
                 }
             }

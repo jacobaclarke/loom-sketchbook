@@ -431,12 +431,12 @@ private struct Browser: View {
             .filter { !favorites && (query.isEmpty || book.songTitle($0).localizedCaseInsensitiveContains(query)) }.sorted()
         if book.songExportCount > 0 && query.isEmpty && !favorites {
             Section {
-                ShareLink(item: SongExportFile(text: book.songExportText),
+                ShareLink(item: book.songExportFile(),
                           preview: SharePreview("LOOM songs for AI feedback")) {
                     Label("Export for AI feedback", systemImage: "square.and.arrow.up").frame(minHeight: 44)
                 }
             } footer: {
-                Text("One Markdown file with every song’s lyrics and notes, tempo, copies and recordings, plus instructions for the AI. Choose Copy to paste it into a chat. Audio isn’t included.")
+                Text("One Markdown file with every song’s sounds, scenes, song order and notes, decoded from its newest saved copy, plus instructions for the AI to critique composition, instrumentation and melody. Choose Copy to paste it into a chat. Audio isn’t included.")
             }
         }
         if !audioOnly.isEmpty {
@@ -490,7 +490,7 @@ private struct Browser: View {
     private func notesLink(_ song: Int) -> some View {
         let written = SongNotes.hasText(book.notes(for: song))
         return NavigationLink(value: BrowserRoute.notes(song)) {
-            Label(written ? "Lyrics & notes" : "Add lyrics & notes", systemImage: "text.alignleft")
+            Label(written ? "Notes" : "Add notes", systemImage: "text.alignleft")
                 .foregroundStyle(Kind.project.ink)
         }
     }

@@ -1,0 +1,98 @@
+import XCTest
+@testable import SketchCore
+
+/// A small project written with the firmware's own pattern model: track 1 a
+/// knit melody (Glass Lead), track 2 a two-note bass on rayon, track 3 a kit.
+final class CompositionExportTests: XCTestCase {
+    private let project = Data(base64Encoded:
+        "PgsAABAQAQAAZAAAAAEAAAAQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEA" +
+        "AGQAAIMAAAQQAQAAZAAAgwAAEBABAABkAAAAAgAAABABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAE" +
+        "EAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAQEAEAAGQAAAADAAAAEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACD" +
+        "AAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQA" +
+        "AIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAA" +
+        "ZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBAB" +
+        "AABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAE" +
+        "EAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMA" +
+        "AAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAA" +
+        "gwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBAEAABkAACDAAAEEAQAAGQAAIMAAAQQBAAAZAAAgwAABBAEAABk" +
+        "AACDAAAEEAQAAGQAAIMAAAQQBAAAZAAAgwAABBAEAABkAACDAAAEEAQAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEA" +
+        "AGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAEEAEAAGQAAIMAAAQQAQAAZAAAgwAABBABAABkAACDAAAFPAAAAGQCAACOAAAF" +
+        "PwAAAGQCAACOAAAFQwAAAGQCAACOAAAFRgAAAGQCAACOAAAFSAAAAGQCAACOAAAFRgAAAGQCAACOAAAFQwAAAGQCAACOAAAFPwAA" +
+        "AGQCAAD/AAD/AAD/AAD/AADGAAAFMDcAAFoEAACmAAAFMDcAAFoEAACmAAAFMDcAAFoEAACmAAAFMDcAAFoEAAD/AAD/AAD/AAD/" +
+        "AADeAAAEAQAAAGQAAIcAAABkAACDAAAEBQAAAGQAAIcAAABkAACDAAAEAwAAAGQAAIcAAABkAACDAAAEBQAAAGQAAIcAAABkAACD" +
+        "AAAEAQAAAGQAAIcAAABkAACDAAAEBQAAAGQAAIcAAABkAACDAAAEAwAAAGQAAIcAAABkAACDAAAEBQAAAGQAAIcAAABkAAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/AAD/" +
+        "AAD/AAD/AAD/AAD/AAD/AAD/AAD/AACtAAAAEAAA/wAAvQAAABAAAP8AAL0AAAAQAAD/AAC9AAAAEAAA/wAAvQAAABAAAP8AAL0A" +
+        "AAAQAAD/AAC9AAAAEAAA/wAAvQAAABAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A" +
+        "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A" +
+        "AP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAJ8AAAABAAD/AAD/AAD/AAD/AAD/AAD/AAClAAAHAgEAAQAEAAIAAP8A" +
+        "AP8AAOQAAA8QARABEAEQARABEAEQARABAAD/AADiAABMT004KAAAAAAAAAAAAAAAAAAAALAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA" +
+        "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgEAAAAAogAAAAIAAP8AAP8AAM0AAAlHbGFzcyBMZWFkAACCAAAAAQAAoQAAAAIAAP8A" +
+        "AP8AAN0AAAAIAAChAAAAAgAA/wAA/wAA3QAAAAMAAKEAAAACAAD/AAD/AADdAAAABAAAoQAAAAIAAP8AAP8AAN0AAAAFAAChAAAA" +
+        "AgAA/wAA/wAA3QAAAAYAAKEAAAACAAD/AAD/AADdAAAABwAAoQAAAAIAAP8AAP8AAN0AAAAIAAChAAAAAgAA/wAA/wAA3QAAAAkA" +
+        "AKEAAAACAAD/AAD/AADdAAAACgAAoQAAAAIAAP8AAP8AAN0AAAALAAChAAAAAgAA/wAA/wAA3QAAAAwAAKEAAAACAAD/AAD/AAD1" +
+        "AAA=")!
+
+    func testDecodesSoundsSongAndNotes() throws {
+        let text = try Project.describe(project)
+        XCTAssertTrue(text.contains("- Tempo: 120 BPM"), text)
+        XCTAssertTrue(text.contains("- Track 1: engine **knit**, preset \"Glass Lead\""), text)
+        XCTAssertTrue(text.contains("- Track 3: engine **kit**"), text)
+        XCTAssertTrue(text.contains("1. Scene 1 for 4 bars"), text)
+        XCTAssertTrue(text.contains("2. Scene 1 for 2 bars"), text)
+        XCTAssertTrue(text.contains("range C4 to C5 (12 semitones)"), text)
+        XCTAssertTrue(text.contains("bar 1: [1 C4 v100 l0.5] [3 D#4 v100 l0.5]"), text)
+        XCTAssertTrue(text.contains("[1 C3+G3 v90 l1]"), text)
+        XCTAssertTrue(text.contains("kick+snare"), text)
+    }
+
+    func testEngineNamesMatchTheSketchbookTable() throws {
+        let text = try Project.describe(project)
+        // Every engine the description names is one Sketchbook's sound table knows.
+        let known = Set(SoundChange.engines.map { $0.name.lowercased() })
+        let named = text.components(separatedBy: "engine **").dropFirst()
+            .compactMap { $0.components(separatedBy: "**").first }
+        XCTAssertEqual(named.count, 8, text)
+        for name in named { XCTAssertTrue(known.contains(name), name) }
+    }
+
+    func testDamagedProjectIsRefusedNotGuessed() {
+        var bytes = [UInt8](project)
+        bytes[8] ^= 0xff   // inside the pattern stream
+        XCTAssertThrowsError(try Project.describe(Data(bytes.prefix(60))))
+        XCTAssertThrowsError(try Project.describe(Data(bytes.dropLast(5))))
+    }
+
+    func testExportCarriesCompositionAndAdvice() throws {
+        var bytes = [UInt8](repeating: 0, count: 393)
+        bytes[0] = 1
+        let entry = SongExport.Entry(song: 1, title: "Glass", notes: "Aiming for late-night driving", bpm: 120,
+                                     composition: try Project.describe(project))
+        let broken = SongExport.Entry(song: 2, title: "Unreadable")
+        let text = SongExport.markdown([entry, broken], exported: Date(timeIntervalSince1970: 0),
+                                       timeZone: TimeZone(identifier: "UTC")!)
+        XCTAssertTrue(text.contains("1 with decoded composition"), text)
+        XCTAssertTrue(text.contains("composition, instrumentation and melody"))
+        XCTAssertTrue(text.contains("### Composition\n\n- Tempo: 120 BPM"), text)
+        XCTAssertTrue(text.contains("```text\nAiming for late-night driving\n```"))
+        XCTAssertTrue(text.contains("could be read, so there are no notes"))
+        XCTAssertFalse(text.localizedCaseInsensitiveContains("lyrics"))
+    }
+}
