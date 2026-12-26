@@ -1,0 +1,4 @@
+[submodule "firmware/loom-8"]
+	path = firmware/loom-8
+	url = https://github.com/jacobaclarke/fm1-loom.git
+	branch = clips

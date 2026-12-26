@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key><string>LOOM Sketchbook</string>
+    <key>CFBundleName</key><string>Sketchbook</string>
+    <key>CFBundleExecutable</key><string>Sketchbook</string>
+    <key>CFBundleIdentifier</key><string>com.quartzsoftware.loomsketchbook</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.55</string>
+    <key>CFBundleVersion</key><string>55</string>
+    <key>MinimumOSVersion</key><string>18.0</string>
+    <key>UIDeviceFamily</key><array><integer>1</integer></array>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Use the iPhone mic for voice monitoring and samples, or listen to and record audio from the FM-1 over USB.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Pair with your FM-1 to save and send LOOM sketches over Bluetooth MIDI.</string>
+    <key>UILaunchScreen</key><dict/>
+    <key>UISupportedInterfaceOrientations</key><array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+</dict>
+</plist>

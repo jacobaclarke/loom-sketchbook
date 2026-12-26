@@ -1,0 +1,5 @@
+version: 1
+bundleID: com.quartzsoftware.loomsketchbook
+product: Sketchbook
+infoPath: Info.plist
+skipLSP: true

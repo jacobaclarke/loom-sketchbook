@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+Package.resolved
+xtool/
+*.ipa
+*.mobileprovision
+__pycache__/
+Local.config
