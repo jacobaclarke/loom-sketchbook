@@ -334,7 +334,7 @@ To regenerate the checked-in catalog from the firmware recipes and local packs, 
 
 ## Build and test
 
-The Swift package includes a [generated copy of LOOM’s DSP and factory assets](Sources/CLoomDSP/Generated/NOTICE) for offline listening. Run `python3 ios/generate-audition-dsp.py --check` from the repository root to check it against the firmware. After upstream DSP or bank changes, regenerate with `python3 ios/generate-audition-dsp.py`, review the changes, then rerun both test configurations. Don’t edit generated files by hand.
+The Swift package includes a [generated copy of LOOM’s DSP and factory assets](Sources/CLoomDSP/Generated/NOTICE) for offline listening. Run `python3 ios/generate-audition-dsp.py --check` from the repository root to check it against the firmware. After upstream DSP or bank changes, regenerate with `python3 ios/generate-audition-dsp.py`, review the changes, then rerun both test configurations. Don’t edit generated files by hand. It leaves out LOOM’s GPL-3.0-only acid engine, 909 models and 909 cymbals (silent MPL-2.0 stand-ins in [StandIns](StandIns) take their place), so acid presets and 909 kit voices show as unavailable to preview; they still play on the FM-1.
 
 On Linux, use the existing host simulator, SwiftPM and the factory image generated from the same LOOM checkout. From the repository root:
 

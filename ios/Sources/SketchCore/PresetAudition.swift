@@ -97,7 +97,7 @@ public enum PresetAudition {
         case LOOM_TABLE: return "This preset needs a custom wavetable from LOOM."
         case LOOM_CUTS: return "This preset needs custom slice points from LOOM."
         case LOOM_SILENT: return "This sound is silent at its current settings."
-        case LOOM_ABSENT: return "Acid and 909 sounds play on LOOM; this build can’t preview them."
+        case LOOM_ABSENT: return "Acid and 909 sounds play on LOOM; Sketchbook can’t preview them."
         case LOOM_INVALID: return "This preset has invalid sound parameters."
         default: return "LOOM couldn’t render this sound safely."
         }
