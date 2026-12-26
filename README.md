@@ -60,6 +60,6 @@ Clearing the field turns update checks off.
 
 ## Licence
 
-The app as a whole is distributed under **GPL-3.0-only** (see [LICENSE](LICENSE)), because it includes LOOM-8's GPL-3.0-only acid and 909 engines. Individual files keep their own SPDX licence; most of the bundled LOOM DSP is MPL-2.0. See [LICENSING.md](LICENSING.md) and [NOTICE](NOTICE).
+LOOM Sketchbook is distributed under the **Mozilla Public License 2.0** (see [LICENSE](LICENSE)), matching LOOM-8's MPL-2.0 DSP. It contains no GPL code: LOOM-8's GPL-3.0-only acid engine, 909 models and 909 cymbal samples are left out (silent stand-ins in [ios/StandIns](ios/StandIns) take their place), so acid presets and 909 kit voices can't be previewed on the phone — they still play on the FM-1. A test fails if any file under `ios/Sources` carries a GPL licence identifier. See [LICENSING.md](LICENSING.md) and [NOTICE](NOTICE).
 
 LOOM Sketchbook is not affiliated with teenage engineering or the FM-1's manufacturer.
