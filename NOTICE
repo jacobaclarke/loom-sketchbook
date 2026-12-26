@@ -1,0 +1,15 @@
+LOOM Sketchbook
+Copyright (C) 2026 Jacob Clarke
+
+Distributed as a whole under the GNU General Public License, version 3 only
+(LICENSE). Files keep the licence named in their SPDX-License-Identifier line.
+
+This app includes a generated copy of LOOM-8's DSP by Charles Vestal and others
+(MPL-2.0 and GPL-3.0-only), with code and material ported from Open303, jc303,
+dm-Rat, Optimist, schwung-303, schwung-9W9, ER-99, Mutable Instruments Braids,
+NuSaw, Chordism, schwung-psxverb, MACHINEDRUM, Sophie/digisophie and Open-XY.
+Their attributions and licence texts are in
+ios/Sources/CLoomDSP/Generated/NOTICE. See LICENSING.md.
+
+LOOM-8 is inspired by the teenage engineering OP-XY; neither LOOM-8 nor LOOM
+Sketchbook is affiliated with or endorsed by teenage engineering.
